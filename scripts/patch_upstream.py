@@ -121,7 +121,7 @@ def patch_identity(root: Path, package: dict) -> None:
         root,
         "app/src/main/AndroidManifest.xml",
         r'(android:name="com\.kingzcheung\.xime\.service\.XimeInputMethodService"\s*\n'
-        r'\s*android:exported="true"\s*\n'
+        r'(?:\s*android:[A-Za-z]+="[^"]*"\s*\n)*'
         r'\s*android:label=)"CyIME"',
         rf'\1"{label}"',
         "IME service label",
